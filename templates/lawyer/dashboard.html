@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Lawyer Dashboard{% endblock %}
+{% block content %}
+<h1>📋 My Dashboard</h1>
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">📁</div>
+        <div class="stat-value">{{ cases|length }}</div>
+        <div class="stat-label">My Cases</div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #2c5282 0%, #3182ce 100%);">
+        <div class="stat-icon">📄</div>
+        <div class="stat-value">{{ files|length }}</div>
+        <div class="stat-label">Files</div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #d4af37 0%, #f0d98c 100%); color: #1a365d;">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value">{{ hearings|length }}</div>
+        <div class="stat-label">Hearings</div>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">My Cases</h3>
+            <a href="{{ url_for('view_cases') }}" class="btn btn-sm btn-primary">View All</a>
+        </div>
+        <div class="card-body">
+            {% if cases %}
+                {% for case in cases %}
+                <div style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                    <strong>{{ case.case_number }}</strong> - {{ case.title }}
+                    <span class="badge badge-success" style="float: right;">{{ case.status }}</span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">No cases assigned</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Recent Files</h3>
+            <a href="{{ url_for('download_files') }}" class="btn btn-sm btn-primary">Download</a>
+        </div>
+        <div class="card-body">
+            {% if files %}
+                {% for file in files %}
+                <div style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                    <strong>{{ file.filename }}</strong>
+                    <p class="text-muted" style="margin-top: 0.5rem;">{{ file.timestamp[:10] }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">No files</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 2rem; text-align: center;">
+    <a href="{{ url_for('upload_files') }}" class="btn btn-primary">Upload Files</a>
+    <a href="{{ url_for('schedule_consultations') }}" class="btn btn-accent">Schedule Consultation</a>
+</div>
+{% endblock %}

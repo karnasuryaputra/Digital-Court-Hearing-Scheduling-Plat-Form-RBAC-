@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Share Information{% endblock %}
+{% block content %}
+<h1>📨 Share Information</h1>
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Send Message to Lawyers/Clients</h3>
+    </div>
+    <form method="POST" data-validate>
+        <div class="form-group">
+            <label class="form-label">Recipient *</label>
+            <select name="recipient_id" class="form-control" required>
+                <option value="">Select Recipient</option>
+                {% for user in users %}
+                <option value="{{ user.id }}">{{ user.username }} ({{ user.role|title }}) - {{ user.email }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Subject *</label>
+            <input type="text" name="subject" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea name="message" class="form-control" rows="6" required></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Encrypt Message?</label>
+            <select name="encrypt" class="form-control">
+                <option value="yes">Yes - Encrypt with Affine Cipher</option>
+                <option value="no">No - Send as plain text</option>
+            </select>
+            <small class="text-muted">Encryption uses PBKDF2-SHA256 with Affine Cipher</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+</div>
+{% endblock %}

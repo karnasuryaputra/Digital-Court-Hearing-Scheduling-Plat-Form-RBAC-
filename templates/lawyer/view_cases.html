@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Cases{% endblock %}
+{% block content %}
+<h1>📁 My Cases</h1>
+<div class="card">
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Case Number</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for case in cases %}
+                <tr>
+                    <td><strong>{{ case.case_number }}</strong></td>
+                    <td>{{ case.title }}</td>
+                    <td>{{ case.description[:100] }}...</td>
+                    <td><span class="badge badge-success">{{ case.status }}</span></td>
+                    <td>{{ case.created_at[:10] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

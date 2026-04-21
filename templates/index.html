@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Digital Court Hearing Scheduling Platform</h1>
+        <p>Streamlined court proceedings with role-based access control and encrypted communications</p>
+        <div class="flex flex-center gap-2" style="margin-top: 2rem;">
+            <a href="{{ url_for('signup') }}" class="btn btn-accent btn-lg">Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary btn-lg">Login</a>
+        </div>
+    </div>
+</section>
+
+<div style="max-width: 1200px; margin: 3rem auto; padding: 0 1rem;">
+    <div class="grid grid-3">
+        <div class="card">
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">⚖️</div>
+                <h3>Court Administration</h3>
+                <p class="text-muted">Manage cases, schedule hearings, and oversee legal proceedings efficiently</p>
+            </div>
+        </div>
+        <div class="card">
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">👨‍⚖️</div>
+                <h3>Lawyer Portal</h3>
+                <p class="text-muted">Access case files, upload documents, and schedule client consultations</p>
+            </div>
+        </div>
+        <div class="card">
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">👤</div>
+                <h3>Client Access</h3>
+                <p class="text-muted">Track case status, view hearing dates, and communicate securely</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 3rem; background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%); color: white;">
+        <h2 style="color: white; text-align: center; margin-bottom: 2rem;">Key Features</h2>
+        <div class="grid grid-2">
+            <div>
+                <h4 style="color: #f0d98c;">🔒 Secure Encryption</h4>
+                <p>All documents and messages protected with Affine Cipher encryption using PBKDF2-SHA256</p>
+            </div>
+            <div>
+                <h4 style="color: #f0d98c;">👥 Role-Based Access</h4>
+                <p>Strict access control ensures data privacy and security across all user roles</p>
+            </div>
+            <div>
+                <h4 style="color: #f0d98c;">📅 Smart Scheduling</h4>
+                <p>Automated hearing and consultation scheduling with conflict detection</p>
+            </div>
+            <div>
+                <h4 style="color: #f0d98c;">📊 Real-Time Updates</h4>
+                <p>Instant notifications for case progress, hearings, and important deadlines</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Court Information{% endblock %}
+{% block content %}
+<h1>⚖️ Court Information</h1>
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">My Hearings</h3>
+        </div>
+        {% for hearing in hearings %}
+        <div style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+            <strong>{{ hearing.date }} at {{ hearing.time }}</strong>
+            <p class="text-muted">{{ hearing.location }}<br>Judge: {{ hearing.judge }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Messages from Court</h3>
+        </div>
+        {% for msg in messages %}
+        <div class="card" style="margin: 1rem 0;">
+            <strong>{{ msg.subject }}</strong>
+            <small class="text-muted">From: {{ msg.sender_name }}</small>
+            {% if msg.is_encrypted %}
+            <div style="margin-top: 1rem; padding: 1rem; background: #f4f6f8; border-radius: 8px;">
+                <strong>🔒 Encrypted Message (Decrypted):</strong>
+                <p>{{ msg.decrypted_content }}</p>
+            </div>
+            {% else %}
+            <p style="margin-top: 1rem;">{{ msg.content }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

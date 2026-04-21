@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}View Users{% endblock %}
+{% block content %}
+<h1>👥 View Users</h1>
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Lawyers ({{ lawyers|length }})</h3>
+        </div>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>Joined</th></tr>
+                </thead>
+                <tbody>
+                    {% for lawyer in lawyers %}
+                    <tr>
+                        <td><strong>{{ lawyer.username }}</strong></td>
+                        <td>{{ lawyer.email }}</td>
+                        <td>{{ lawyer.created_at[:10] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Clients ({{ clients|length }})</h3>
+        </div>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>Joined</th></tr>
+                </thead>
+                <tbody>
+                    {% for client in clients %}
+                    <tr>
+                        <td><strong>{{ client.username }}</strong></td>
+                        <td>{{ client.email }}</td>
+                        <td>{{ client.created_at[:10] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

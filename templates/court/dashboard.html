@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Court Dashboard{% endblock %}
+{% block content %}
+<h1>⚖️ Court Administration Dashboard</h1>
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">👨‍⚖️</div>
+        <div class="stat-value">{{ stats.lawyers }}</div>
+        <div class="stat-label">Registered Lawyers</div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #2c5282 0%, #3182ce 100%);">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value">{{ stats.clients }}</div>
+        <div class="stat-label">Registered Clients</div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #d4af37 0%, #f0d98c 100%); color: #1a365d;">
+        <div class="stat-icon">📁</div>
+        <div class="stat-value">{{ stats.cases }}</div>
+        <div class="stat-label">Total Cases</div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #38a169 0%, #48bb78 100%);">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value">{{ stats.hearings }}</div>
+        <div class="stat-label">Scheduled Hearings</div>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Recent Cases</h3>
+            <a href="{{ url_for('manage_cases') }}" class="btn btn-sm btn-primary">View All</a>
+        </div>
+        <div class="card-body">
+            {% if recent_cases %}
+                {% for case in recent_cases %}
+                <div style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                    <strong>{{ case.case_number }}</strong> - {{ case.title }}
+                    <span class="badge badge-{{ 'success' if case.status == 'Open' else 'info' }}" style="float: right;">{{ case.status }}</span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">No cases yet</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Upcoming Hearings</h3>
+            <a href="{{ url_for('view_schedules') }}" class="btn btn-sm btn-primary">View All</a>
+        </div>
+        <div class="card-body">
+            {% if upcoming_hearings %}
+                {% for hearing in upcoming_hearings %}
+                <div style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                    <strong>{{ hearing.date }}</strong> at {{ hearing.time }}
+                    <p class="text-muted" style="margin-top: 0.5rem;">{{ hearing.location }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">No upcoming hearings</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 2rem; text-align: center;">
+    <a href="{{ url_for('manage_cases') }}" class="btn btn-primary">Create New Case</a>
+    <a href="{{ url_for('schedule_hearings') }}" class="btn btn-accent">Schedule Hearing</a>
+    <a href="{{ url_for('view_users') }}" class="btn btn-secondary">View Users</a>
+</div>
+{% endblock %}

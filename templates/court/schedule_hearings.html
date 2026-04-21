@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Schedule Hearings{% endblock %}
+{% block content %}
+<h1>📅 Schedule Hearings</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Create New Hearing</h3>
+    </div>
+    <form method="POST" data-validate>
+        <div class="grid grid-2">
+            <div class="form-group">
+                <label class="form-label">Select Case *</label>
+                <select name="case_id" class="form-control" required>
+                    <option value="">Select Case</option>
+                    {% for case in cases %}
+                    <option value="{{ case.id }}">{{ case.case_number }} - {{ case.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Judge Name *</label>
+                <input type="text" name="judge" class="form-control" required>
+            </div>
+        </div>
+        <div class="grid grid-2">
+            <div class="form-group">
+                <label class="form-label">Hearing Date *</label>
+                <input type="date" name="date" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Hearing Time *</label>
+                <input type="time" name="time" class="form-control" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Location *</label>
+            <input type="text" name="location" class="form-control" placeholder="e.g., Courtroom 3, District Court" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Notes</label>
+            <textarea name="notes" class="form-control" placeholder="Any additional information..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Schedule Hearing</button>
+    </form>
+</div>
+
+<div class="card" style="margin-top: 2rem;">
+    <div class="card-header">
+        <h3 class="card-title">Scheduled Hearings</h3>
+    </div>
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Case</th>
+                    <th>Judge</th>
+                    <th>Location</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for hearing in hearings %}
+                <tr>
+                    <td><strong>{{ hearing.date }}</strong><br>{{ hearing.time }}</td>
+                    <td>Case ID: {{ hearing.case_id }}</td>
+                    <td>{{ hearing.judge }}</td>
+                    <td>{{ hearing.location }}</td>
+                    <td>{{ hearing.notes or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

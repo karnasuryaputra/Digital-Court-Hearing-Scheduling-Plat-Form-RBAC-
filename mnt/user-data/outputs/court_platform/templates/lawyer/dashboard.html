@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Lawyer Dashboard{% endblock %}
+{% block content %}
+<h1>👨‍⚖️ Lawyer Dashboard</h1>
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">📁</div>
+        <div class="stat-value">{{ cases|length }}</div>
+        <div class="stat-label">Active Cases</div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #38a169 0%, #48bb78 100%);">
+        <div class="stat-icon">📄</div>
+        <div class="stat-value">{{ files|length }}</div>
+        <div class="stat-label">Uploaded Files</div>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #d4af37 0%, #f0d98c 100%); color: #1a365d;">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value">{{ hearings|length }}</div>
+        <div class="stat-label">Upcoming Hearings</div>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">My Cases</h3>
+            <a href="{{ url_for('view_cases') }}" class="btn btn-sm btn-primary">View All</a>
+        </div>
+        {% for case in cases[:5] %}
+        <div style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+            <strong>{{ case.case_number }}</strong> - {{ case.title }}
+            <span class="badge badge-success" style="float: right;">{{ case.status }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Upcoming Hearings</h3>
+        </div>
+        {% for hearing in hearings %}
+        <div style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+            <strong>{{ hearing.date }}</strong> at {{ hearing.time }}
+            <p class="text-muted">{{ hearing.location }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<div style="margin-top: 2rem; text-align: center;">
+    <a href="{{ url_for('upload_files') }}" class="btn btn-primary">Upload Files</a>
+    <a href="{{ url_for('schedule_consultations') }}" class="btn btn-accent">Schedule Consultation</a>
+</div>
+{% endblock %}

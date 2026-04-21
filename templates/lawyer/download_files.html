@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Download Files{% endblock %}
+{% block content %}
+<h1>📥 Download Files</h1>
+<div class="card">
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Filename</th>
+                    <th>Case</th>
+                    <th>Uploaded By</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in files %}
+                <tr>
+                    <td><strong>{{ file.filename }}</strong></td>
+                    <td>Case ID: {{ file.case_id }}</td>
+                    <td>{{ file.uploader_name }}</td>
+                    <td>{{ file.timestamp[:10] }}</td>
+                    <td><a href="{{ url_for('download_file', file_id=file.id) }}" class="btn btn-sm btn-primary">Download & Decrypt</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

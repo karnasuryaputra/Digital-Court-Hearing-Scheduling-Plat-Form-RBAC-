@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Manage Cases{% endblock %}
+{% block content %}
+<h1>📁 Manage Cases</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Create New Case</h3>
+    </div>
+    <form method="POST" data-validate>
+        <div class="grid grid-2">
+            <div class="form-group">
+                <label class="form-label">Case Number *</label>
+                <input type="text" name="case_number" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Case Title *</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Description *</label>
+            <textarea name="description" class="form-control" required></textarea>
+        </div>
+        <div class="grid grid-2">
+            <div class="form-group">
+                <label class="form-label">Assign Lawyer *</label>
+                <select name="lawyer_id" class="form-control" required>
+                    <option value="">Select Lawyer</option>
+                    {% for lawyer in lawyers %}
+                    <option value="{{ lawyer.id }}">{{ lawyer.username }} ({{ lawyer.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Assign Client *</label>
+                <select name="client_id" class="form-control" required>
+                    <option value="">Select Client</option>
+                    {% for client in clients %}
+                    <option value="{{ client.id }}">{{ client.username }} ({{ client.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Case</button>
+    </form>
+</div>
+
+<div class="card" style="margin-top: 2rem;">
+    <div class="card-header">
+        <h3 class="card-title">All Cases</h3>
+        <input type="text" placeholder="Search cases..." class="form-control" style="max-width: 300px;" data-search=".table">
+    </div>
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Case Number</th>
+                    <th>Title</th>
+                    <th>Lawyer</th>
+                    <th>Client</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for case in cases %}
+                <tr>
+                    <td><strong>{{ case.case_number }}</strong></td>
+                    <td>{{ case.title }}</td>
+                    <td>Lawyer ID: {{ case.lawyer_id }}</td>
+                    <td>Client ID: {{ case.client_id }}</td>
+                    <td><span class="badge badge-success">{{ case.status }}</span></td>
+                    <td>{{ case.created_at[:10] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Case Status{% endblock %}
+{% block content %}
+<h1>📊 My Case Status</h1>
+{% for case in cases %}
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">{{ case.case_number }} - {{ case.title }}</h3>
+        <span class="badge badge-success">{{ case.status }}</span>
+    </div>
+    <div class="card-body">
+        <p><strong>Description:</strong> {{ case.description }}</p>
+        <p><strong>Created:</strong> {{ case.created_at[:10] }}</p>
+        
+        {% if case.hearings %}
+        <h4 style="margin-top: 1.5rem;">Hearings:</h4>
+        {% for hearing in case.hearings %}
+        <div class="calendar-event">
+            <strong>{{ hearing.date }} at {{ hearing.time }}</strong>
+            <p class="text-muted">{{ hearing.location }}<br>Judge: {{ hearing.judge }}</p>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

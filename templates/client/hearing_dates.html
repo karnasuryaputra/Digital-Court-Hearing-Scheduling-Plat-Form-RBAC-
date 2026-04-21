@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Hearing Dates{% endblock %}
+{% block content %}
+<h1>📅 My Hearing Dates</h1>
+<div class="card">
+    <div class="calendar">
+        {% for hearing in hearings %}
+        <div class="calendar-event">
+            <strong>{{ hearing.date }} at {{ hearing.time }}</strong>
+            <p class="text-muted">
+                Location: {{ hearing.location }}<br>
+                Judge: {{ hearing.judge }}<br>
+                {% if hearing.notes %}Notes: {{ hearing.notes }}{% endif %}
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
